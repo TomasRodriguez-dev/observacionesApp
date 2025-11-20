@@ -57,7 +57,7 @@ export default function HomeScreen() {
         )}
 
         <Text style={styles.dateText}>
-          {dayjs(item.updatedAt).format("DD/MM/YYYY HH:mm")}
+          {dayjs(item.updatedAt).format("DD/MM/YYYY HH:mm")} 
         </Text>
 
         {item.location_lat && (
@@ -107,6 +107,7 @@ const styles = StyleSheet.create({
     fontSize: 26,
     fontWeight: "800",
     marginBottom: 15,
+    marginTop: 15
   },
 
   empty: {

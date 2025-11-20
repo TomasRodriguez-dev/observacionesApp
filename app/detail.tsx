@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "800",
     marginBottom: 10,
+    marginTop: 10
   },
 
   severity: {

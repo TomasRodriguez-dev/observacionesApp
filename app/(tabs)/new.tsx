@@ -2,15 +2,7 @@ import * as ImagePicker from "expo-image-picker";
 import * as Location from "expo-location";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import {
-  Alert,
-  Image,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Alert, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { getObservation, upsertObservation } from "../../src/domain/repo";
 
 export default function NewObservationScreen() {
@@ -24,9 +16,7 @@ export default function NewObservationScreen() {
   const [severity, setSeverity] = useState<"low" | "medium" | "high">("low");
   const [description, setDescription] = useState("");
   const [photoUri, setPhotoUri] = useState<string | null>(null);
-  const [location, setLocation] = useState<{ lat: number; lon: number } | null>(
-    null
-  );
+  const [location, setLocation] = useState<{ lat: number; lon: number } | null>(null);
 
   /* ----------------------------------------------------
         CARGAR DATOS SI ESTAMOS EDITANDO
@@ -164,47 +154,20 @@ export default function NewObservationScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>
-        {editingId ? "Editar Observación" : "Nueva Observación"}
-      </Text>
+      <Text style={styles.title}>{editingId ? "Editar Observación" : "Nueva Observación"}</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Título"
-        value={title}
-        onChangeText={setTitle}
-      />
+      <TextInput style={styles.input} placeholder="Título" value={title} onChangeText={setTitle} />
 
       <Text style={styles.label}>Severidad</Text>
       <View style={styles.severityRow}>
         {["low", "medium", "high"].map((s) => (
-          <TouchableOpacity
-            key={s}
-            style={[
-              styles.severityBtn,
-              severity === s && styles.severityBtnActive,
-            ]}
-            onPress={() => setSeverity(s as any)}
-          >
-            <Text
-              style={[
-                styles.severityText,
-                severity === s && styles.severityTextActive,
-              ]}
-            >
-              {s.toUpperCase()}
-            </Text>
+          <TouchableOpacity key={s} style={[styles.severityBtn, severity === s && severityStyles[s]]} onPress={() => setSeverity(s as any)}>
+            <Text style={[styles.severityText, severity === s && styles.severityTextActive]}>{s.toUpperCase()}</Text>
           </TouchableOpacity>
         ))}
       </View>
 
-      <TextInput
-        style={[styles.input, { height: 90 }]}
-        placeholder="Descripción"
-        value={description}
-        onChangeText={setDescription}
-        multiline
-      />
+      <TextInput style={[styles.input, { height: 90 }]} placeholder="Descripción" value={description} onChangeText={setDescription} multiline />
 
       <View style={styles.photoRow}>
         <TouchableOpacity style={styles.photoBtn} onPress={pickImage}>
@@ -216,20 +179,14 @@ export default function NewObservationScreen() {
         </TouchableOpacity>
       </View>
 
-      {photoUri && (
-        <Image source={{ uri: photoUri }} style={styles.photoPreview} />
-      )}
+      {photoUri && <Image source={{ uri: photoUri }} style={styles.photoPreview} />}
 
       <TouchableOpacity style={styles.locBtn} onPress={getLocation}>
-        <Text style={styles.locBtnText}>
-          {location ? "Ubicación lista ✔" : "Obtener Ubicación"}
-        </Text>
+        <Text style={styles.locBtnText}>{location ? "Ubicación lista ✔" : "Obtener Ubicación"}</Text>
       </TouchableOpacity>
 
       <TouchableOpacity style={styles.saveBtn} onPress={onSave}>
-        <Text style={styles.saveText}>
-          {editingId ? "Guardar Cambios" : "Guardar"}
-        </Text>
+        <Text style={styles.saveText}>{editingId ? "Guardar Cambios" : "Guardar"}</Text>
       </TouchableOpacity>
     </View>
   );
@@ -238,6 +195,7 @@ export default function NewObservationScreen() {
 /* ----------------------------------------------------
     STYLES
 ---------------------------------------------------- */
+
 const styles = StyleSheet.create({
   loading: {
     flex: 1,
@@ -255,6 +213,7 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     fontSize: 28,
     marginBottom: 20,
+    marginTop: 20,
     color: "#1F2937",
   },
 
@@ -295,6 +254,16 @@ const styles = StyleSheet.create({
   severityBtnActive: {
     backgroundColor: "#7C3AED",
     borderColor: "#7C3AED",
+  },
+
+  sev_low: {
+    backgroundColor: "#10b981",
+  },
+  sev_medium: {
+    backgroundColor: "#f59e0b",
+  },
+  sev_high: {
+    backgroundColor: "#ef4444",
   },
 
   severityText: {
@@ -367,3 +336,9 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
 });
+
+const severityStyles: any = {
+  low: styles.sev_low,
+  medium: styles.sev_medium,
+  high: styles.sev_high,
+};
